@@ -53,7 +53,7 @@ Päätoiminto 2: Poistu ohjelmasta
 	    	        tuotenimi = -1;
 	    	        loppusumma = 0;
 	    			
-	    			while(tuotenimi != 0) {
+	    			while(tuotenimi != 99) {
 	    				
 	    				for(Tuote tuote : ostetutTuotteet) {
 	    					tuote.tulostaTuote();
@@ -63,6 +63,21 @@ Päätoiminto 2: Poistu ohjelmasta
 	    				
 	    				
 	    				System.out.println("Mitä tuotetta ostetaan? ");
+						System.out.println();
+						try (Connection conn = DriverManager.getConnection("jdbc:mariadb://127.0.0.1:3306/pankki_kauppa", connConfig)) {
+				    	            try (Statement stmt = conn.createStatement()) {
+				    	                try (ResultSet tuotetiedot = stmt.executeQuery("SELECT * FROM tuote")) {
+				    	                    while (tuotetiedot.next()) {
+				    	                    	
+				    	                    	System.out.println(tuotetiedot.getString("tuotetunniste")+ " " +tuotetiedot.getString("tuotenimi")+ " " +tuotetiedot.getString("yksikköhinta")+ "€");
+				    	                    }
+											
+				    	                }
+				    	            }
+				    	        } catch (Exception e) {
+				    	            e.printStackTrace();
+				    	        }
+								System.out.println("99 hyväksy ostokset");
 	    				tuotenimi = lukija.nextInt();
 						lukija.nextLine();
 	    				
@@ -87,7 +102,7 @@ Päätoiminto 2: Poistu ohjelmasta
 	    		            e.printStackTrace();
 	    		        }
 	    		        
-	    	            if (tuoteLoydetty == false && tuotenimi != 0){
+	    	            if (tuoteLoydetty == false && tuotenimi != 99){
 	                        System.out.println("Tuotetta ei ole valikoimassa");
 	    					}
 	    			}
@@ -99,7 +114,7 @@ Päätoiminto 2: Poistu ohjelmasta
 	    			while(maksettavana > 0) {
 	    				
 	    			System.out.println("Maksettavana " +maksettavana+ "€");
-	    			System.out.println("Valitse maksutapa");
+	    			System.out.println("Valitse maksutapa: 1: luottokortti, 2: käteinen");
 	    			maksutapa = lukija.nextInt();
 	    			lukija.nextLine();
 	    			
