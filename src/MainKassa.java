@@ -76,6 +76,7 @@ Päätoiminto 2: Poistu ohjelmasta
 				    	            }
 				    	        } catch (Exception e) {
 				    	            e.printStackTrace();
+									System.out.println("\nTietokantaan ei saada yhteyttä.\n");
 				    	        }
 								System.out.println("99 hyväksy ostokset");
 	    				tuotenimi = lukija.nextInt();
@@ -119,7 +120,7 @@ Päätoiminto 2: Poistu ohjelmasta
 	    			lukija.nextLine();
 	    			
 	    			if(maksutapa == 1) {
-				    	System.out.println("Kuka ostaa?");
+				    	System.out.println("Kortin numero:");
 				    	nimi = lukija.nextLine();
 				    	haettuSaldo = 0.0;
 			    	
